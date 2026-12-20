@@ -1,0 +1,27 @@
+name: Customer frontend CI
+on:
+  pull_request:
+    paths: ["customer-frontend/**", ".github/workflows/customer-frontend-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["customer-frontend/**", ".github/workflows/customer-frontend-ci.yml"]
+defaults:
+  run:
+    working-directory: customer-frontend
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: customer-frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -- --run
+      - run: npx playwright install --with-deps --only-shell chromium webkit
+      - run: npm run test:e2e
+      - run: npm run build

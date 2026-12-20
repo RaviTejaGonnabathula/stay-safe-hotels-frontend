@@ -1,0 +1,1 @@
+export function StatusBanner({ children, tone = "info" }: { children: React.ReactNode; tone?: "info" | "error" }) { return <div className={`status-banner ${tone}`} role={tone === "error" ? "alert" : "status"}>{children}</div>; }
